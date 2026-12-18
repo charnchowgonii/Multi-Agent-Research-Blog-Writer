@@ -1,0 +1,3 @@
+crewai==1.15.50
+crewai-tools==1.15.50
+python-dotenv>=1.2.2,<2
