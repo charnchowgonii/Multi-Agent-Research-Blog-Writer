@@ -1,3 +1,9 @@
+# Runtime dependencies (also used by Docker and Streamlit Community Cloud).
+# For development: pip install -e ".[app,dev]"
 crewai==1.15.50
-crewai-tools==1.15.50
-python-dotenv>=1.2.2,<2
+requests>=2.31
+beautifulsoup4>=4.12
+pydantic>=2.6
+PyYAML>=6.0
+python-dotenv>=1.0,<2
+streamlit>=1.40

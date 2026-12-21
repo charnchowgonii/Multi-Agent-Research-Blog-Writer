@@ -1,0 +1,6 @@
+# One topic per line. Lines starting with # are ignored.
+AI in healthcare
+Solid-state batteries for electric vehicles
+Quantum computing error correction
+Small language models running on phones
+Carbon capture technology
