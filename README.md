@@ -39,7 +39,7 @@ flowchart LR
 - **CLI.** `blog-writer "topic" --words 800 --tone formal`, with the exit code set by the quality checks.
 - **Evaluation harness.** Runs a set of topics and reports rejection rate, citation coverage, fabricated URLs, tokens, time and cost.
 - **Agent prompts in YAML** (`config/agents.yaml`, `config/tasks.yaml`), so prompts can change without touching code.
-- **Offline test suite** (no API keys or network), ruff linting, GitHub Actions CI on Python 3.10 and 3.12, and a Docker image.
+- **Offline test suite** (no API keys or network), ruff linting, and GitHub Actions CI on Python 3.10 and 3.12.
 
 ## Evaluation
 
@@ -79,13 +79,6 @@ blog-writer "AI in healthcare" --words 800 --audience "hospital managers"
 ```
 
 The article and a full JSON report (claims, verdicts, quality checks, usage) are saved under `outputs/`.
-
-**Docker**
-
-```bash
-docker build -t blog-writer .
-docker run -p 8501:8501 --env-file .env blog-writer
-```
 
 ## Project structure
 

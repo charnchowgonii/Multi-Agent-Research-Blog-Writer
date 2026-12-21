@@ -1,4 +1,4 @@
-# Runtime dependencies (also used by Docker and Streamlit Community Cloud).
+# Runtime dependencies (also used by Streamlit Community Cloud).
 # For development: pip install -e ".[app,dev]"
 crewai==1.15.50
 requests>=2.31
