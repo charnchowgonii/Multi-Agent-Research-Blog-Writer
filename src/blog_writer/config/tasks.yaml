@@ -1,0 +1,49 @@
+research_task:
+  description: >
+    Today is {current_date}. Research the latest developments in {topic}.
+
+    1. Run several focused web searches (for example: recent breakthroughs,
+       adoption and market data, risks and regulation).
+    2. Open the most promising pages with fetch_page to read what they say.
+    3. Record up to {max_claims} specific, factual claims. Each claim must come
+       from one page you found, use that page's exact URL, and include a short
+       quote from the page as evidence.
+
+    Cover benefits, market opportunities and risks. Do not include any claim you
+    did not find in a source.
+  expected_output: >
+    A research brief: the topic, a two or three sentence summary of the main
+    trend, and a list of claims, each with statement, source_url, source_title and
+    evidence.
+
+fact_check_task:
+  description: >
+    Check every claim in the research brief about {topic}.
+
+    For each claim, open its source_url with fetch_page and compare the page with
+    the claim. Give one verdict:
+    - supported: the page clearly states the claim, including any numbers and names.
+    - unsupported: the page says something different, or does not say it at all.
+    - unverifiable: the page could not be opened or read.
+
+    Keep the claim's statement, source_url and source_title exactly as given, and
+    give a one-sentence reason for each verdict.
+  expected_output: >
+    A fact-check report listing every claim with its verdict and reason.
+
+write_task:
+  description: >
+    Write an article about {topic} for {audience}, in a {tone} tone, of about
+    {word_count} words, in Markdown.
+
+    Rules:
+    - Use only claims the fact-check marked "supported". Ignore all others.
+    - Start with a '# ' title, then several paragraphs (you may use '## ' subheadings).
+    - Put a numbered citation such as [1] or [2, 3] after each sentence that uses
+      a claim. Every body paragraph should cite at least one source.
+    - End with a '## Sources' section listing each cited source once, in number
+      order, as '1. [Source title](URL)', using the claim's exact source_url.
+    - Do not invent facts, numbers, products, organisations or URLs.
+    - Be balanced: include the risks and limits the sources mention.
+  expected_output: >
+    A Markdown article with a title, cited paragraphs and a '## Sources' section.
