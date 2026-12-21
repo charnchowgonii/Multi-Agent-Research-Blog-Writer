@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from functools import cache
 from pathlib import Path
@@ -100,4 +101,12 @@ def build_crew(
         step_callback=step_callback,
         task_callback=task_callback,
         verbose=False,
+        # Off unless CREWAI_TRACING_ENABLED=true: otherwise CrewAI asks "View trace?"
+        # on the console after each run, which blocks the web app for 20 seconds.
+        tracing=_tracing_requested(),
     )
+
+
+def _tracing_requested() -> bool | None:
+    """None lets CrewAI follow CREWAI_TRACING_ENABLED when it is set to true."""
+    return None if os.getenv("CREWAI_TRACING_ENABLED", "").lower() in ("true", "1") else False

@@ -160,3 +160,12 @@ def test_settings_from_env(monkeypatch):
     monkeypatch.setenv("PRICE_INPUT_PER_M", "0.5")
     s = Settings.from_env(model="override/model")
     assert s.model == "override/model" and s.price_input_per_m == 0.5
+
+
+def test_tracing_off_unless_requested(monkeypatch):
+    from blog_writer.tools import SourceRegistry
+
+    monkeypatch.delenv("CREWAI_TRACING_ENABLED", raising=False)
+    assert build_crew(SETTINGS, SourceRegistry()).tracing is False
+    monkeypatch.setenv("CREWAI_TRACING_ENABLED", "true")
+    assert build_crew(SETTINGS, SourceRegistry()).tracing is None
